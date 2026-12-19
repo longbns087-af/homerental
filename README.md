@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NestFinder — Flutter Tenant Property App
 
 A modern Flutter mobile application for tenants to browse rental listings, search & filter properties, explore properties on Google Maps with route previews and turn-by-turn directions, inspect photo galleries, and contact property owners directly.
@@ -37,3 +38,6 @@ flutter pub get
 flutter test
 flutter run
 ```
+=======
+# homerental
+>>>>>>> e7a62c7d86c987d4f587c137a11bc7f32dd8d846
