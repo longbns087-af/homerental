@@ -55,14 +55,18 @@ class HomeScreen extends StatelessWidget {
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w700,
-                                      color: AppColors.accent,
+                                      color: Color.from(
+                                          alpha: 1,
+                                          red: 0.051,
+                                          green: 0.58,
+                                          blue: 0.533),
                                     ),
                                   ),
                                 ],
                               ),
                               const SizedBox(height: 4),
                               const Text(
-                                'Find Your Next Home',
+                                'Home and Room Rentals',
                                 style: TextStyle(
                                   fontSize: 24,
                                   fontWeight: FontWeight.w800,

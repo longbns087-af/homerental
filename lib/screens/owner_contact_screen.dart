@@ -94,8 +94,7 @@ class _OwnerContactScreenState extends State<OwnerContactScreen> {
     );
     if (!launched && mounted) {
       _copyPhone(
-        message:
-            'SMS app unavailable. Copied ${widget.property.owner.phone}.',
+        message: 'SMS app unavailable. Copied ${widget.property.owner.phone}.',
       );
     }
   }
@@ -476,8 +475,7 @@ class _OwnerContactScreenState extends State<OwnerContactScreen> {
                     fontWeight: FontWeight.w600,
                     fontSize: 12,
                   ),
-                  onSelected: (_) =>
-                      setState(() => _selectedTimeIndex = index),
+                  onSelected: (_) => setState(() => _selectedTimeIndex = index),
                 );
               }),
             ),
@@ -561,9 +559,8 @@ class _OwnerContactScreenState extends State<OwnerContactScreen> {
                         backgroundColor: AppColors.surfaceMuted,
                         onPressed: () {
                           final current = _messageController.text.trim();
-                          _messageController.text = current.isEmpty
-                              ? prompt
-                              : '$current\n$prompt';
+                          _messageController.text =
+                              current.isEmpty ? prompt : '$current\n$prompt';
                         },
                       );
                     }).toList(),
