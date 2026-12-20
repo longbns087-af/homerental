@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import '../models/property.dart';
@@ -28,243 +30,253 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  const Icon(
-                                    Icons.location_on_rounded,
-                                    size: 16,
-                                    color: AppColors.accent,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    appState.currentCity,
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w700,
-                                      color: Color.from(
-                                          alpha: 1,
-                                          red: 0.051,
-                                          green: 0.58,
-                                          blue: 0.533),
+        child: ScrollConfiguration(
+          behavior: const MaterialScrollBehavior().copyWith(
+            dragDevices: {
+              PointerDeviceKind.touch,
+              PointerDeviceKind.mouse,
+              PointerDeviceKind.trackpad,
+            },
+          ),
+          child: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    const Icon(
+                                      Icons.location_on_rounded,
+                                      size: 16,
+                                      color: AppColors.accent,
                                     ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              const Text(
-                                'Home and Room Rentals',
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.textPrimary,
-                                  letterSpacing: -0.5,
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      appState.currentCity,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                        color: Color.from(
+                                            alpha: 1,
+                                            red: 0.051,
+                                            green: 0.58,
+                                            blue: 0.533),
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Material(
-                          color: AppColors.surface,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                            side: const BorderSide(color: AppColors.border),
-                          ),
-                          child: IconButton(
-                            tooltip: 'Explore Map',
-                            onPressed: () => onOpenMapForProperty(null),
-                            icon: const Icon(
-                              Icons.map_outlined,
-                              color: AppColors.primary,
+                                const SizedBox(height: 4),
+                                const Text(
+                                  'Home and Room Rentals',
+                                  style: TextStyle(
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w800,
+                                    color: Color.fromARGB(255, 13, 148, 136),
+                                    letterSpacing: -0.5,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 16),
-                    _SearchHeroBar(
-                      filterCount: appState.filter.activeFilterCount,
-                      onSearchTap: onOpenSearchTab,
-                      onFilterTap: () {
-                        showModalBottomSheet<void>(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (_) => FilterBottomSheet(
-                            initialFilter: appState.filter,
-                            allProperties: appState.availableProperties,
-                            onApply: (newFilter) {
-                              appState.updateFilter(newFilter);
-                              onOpenSearchTab();
-                            },
+                          Material(
+                            color: AppColors.surface,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              side: const BorderSide(color: AppColors.border),
+                            ),
+                            child: IconButton(
+                              tooltip: 'Explore Map',
+                              onPressed: () => onOpenMapForProperty(null),
+                              icon: const Icon(
+                                Icons.map_outlined,
+                                color: AppColors.primary,
+                              ),
+                            ),
                           ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                ),
-              ),
-            ),
-            SliverToBoxAdapter(
-              child: SizedBox(
-                height: 42,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  children: [
-                    _CategoryChip(
-                      label: 'All Homes',
-                      icon: Icons.apps_rounded,
-                      selected: appState.homeQuickType == null,
-                      onTap: () => appState.setHomeQuickType(null),
-                    ),
-                    const SizedBox(width: 8),
-                    ...PropertyType.values.map((type) {
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: _CategoryChip(
-                          label: type.label,
-                          icon: _iconForType(type),
-                          selected: appState.homeQuickType == type,
-                          onTap: () => appState.setHomeQuickType(type),
-                        ),
-                      );
-                    }),
-                  ],
-                ),
-              ),
-            ),
-            if (appState.homeQuickType == null && featured.isNotEmpty) ...[
-              const SliverToBoxAdapter(
-                child: Padding(
-                  padding: EdgeInsets.fromLTRB(20, 22, 20, 12),
-                  child: Row(
-                    children: [
-                      Text(
-                        'Featured Listings',
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
-                        ),
+                        ],
                       ),
-                      SizedBox(width: 8),
-                      Icon(
-                        Icons.verified_rounded,
-                        size: 18,
-                        color: AppColors.accent,
+                      const SizedBox(height: 16),
+                      _SearchHeroBar(
+                        filterCount: appState.filter.activeFilterCount,
+                        onSearchTap: onOpenSearchTab,
+                        onFilterTap: () {
+                          showModalBottomSheet<void>(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (_) => FilterBottomSheet(
+                              initialFilter: appState.filter,
+                              allProperties: appState.availableProperties,
+                              onApply: (newFilter) {
+                                appState.updateFilter(newFilter);
+                                onOpenSearchTab();
+                              },
+                            ),
+                          );
+                        },
                       ),
+                      const SizedBox(height: 16),
                     ],
                   ),
                 ),
               ),
               SliverToBoxAdapter(
                 child: SizedBox(
-                  height: 230,
-                  child: ListView.separated(
+                  height: 42,
+                  child: ListView(
                     scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    itemCount: featured.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 14),
-                    itemBuilder: (context, index) {
-                      final property = featured[index];
-                      return _FeaturedHighlightCard(
-                        property: property,
-                        isFavorite: appState.isFavorite(property.id),
-                        onTap: () => onSelectProperty(property),
-                        onToggleFavorite: () =>
-                            appState.toggleFavorite(property.id),
-                      );
-                    },
+                    children: [
+                      _CategoryChip(
+                        label: 'All Homes',
+                        icon: Icons.apps_rounded,
+                        selected: appState.homeQuickType == null,
+                        onTap: () => appState.setHomeQuickType(null),
+                      ),
+                      const SizedBox(width: 8),
+                      ...PropertyType.values.map((type) {
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: _CategoryChip(
+                            label: type.label,
+                            icon: _iconForType(type),
+                            selected: appState.homeQuickType == type,
+                            onTap: () => appState.setHomeQuickType(type),
+                          ),
+                        );
+                      }),
+                    ],
                   ),
                 ),
               ),
-            ],
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-                child: Row(
-                  children: [
-                    Text(
-                      appState.homeQuickType == null
-                          ? 'Available Properties'
-                          : '${appState.homeQuickType!.label}s Available',
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.accentLight,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        '${visibleProperties.length}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
+              if (appState.homeQuickType == null && featured.isNotEmpty) ...[
+                const SliverToBoxAdapter(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(20, 22, 20, 12),
+                    child: Row(
+                      children: [
+                        Text(
+                          'Featured Listings',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        Icon(
+                          Icons.verified_rounded,
+                          size: 18,
                           color: AppColors.accent,
                         ),
-                      ),
+                      ],
                     ),
-                    const Spacer(),
-                    TextButton.icon(
-                      onPressed: () => onOpenMapForProperty(null),
-                      icon: const Icon(Icons.pin_drop_outlined, size: 16),
-                      label: const Text('Map View'),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.accent,
-                        textStyle: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 13,
+                  ),
+                ),
+                SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: 230,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      itemCount: featured.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 14),
+                      itemBuilder: (context, index) {
+                        final property = featured[index];
+                        return _FeaturedHighlightCard(
+                          property: property,
+                          isFavorite: appState.isFavorite(property.id),
+                          onTap: () => onSelectProperty(property),
+                          onToggleFavorite: () =>
+                              appState.toggleFavorite(property.id),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+                  child: Row(
+                    children: [
+                      Text(
+                        appState.homeQuickType == null
+                            ? 'Available Properties'
+                            : '${appState.homeQuickType!.label}s Available',
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
                         ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.accentLight,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          '${visibleProperties.length}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.accent,
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      TextButton.icon(
+                        onPressed: () => onOpenMapForProperty(null),
+                        icon: const Icon(Icons.pin_drop_outlined, size: 16),
+                        label: const Text('Map View'),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.accent,
+                          textStyle: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              sliver: SliverList.separated(
-                itemCount: visibleProperties.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 16),
-                itemBuilder: (context, index) {
-                  final property = visibleProperties[index];
-                  return PropertyCard(
-                    property: property,
-                    isFavorite: appState.isFavorite(property.id),
-                    distanceKm: appState.distanceFromUserKm(property),
-                    onTap: () => onSelectProperty(property),
-                    onToggleFavorite: () =>
-                        appState.toggleFavorite(property.id),
-                    onMapTap: () => onOpenMapForProperty(property),
-                  );
-                },
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                sliver: SliverList.separated(
+                  itemCount: visibleProperties.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 16),
+                  itemBuilder: (context, index) {
+                    final property = visibleProperties[index];
+                    return PropertyCard(
+                      property: property,
+                      isFavorite: appState.isFavorite(property.id),
+                      distanceKm: appState.distanceFromUserKm(property),
+                      onTap: () => onSelectProperty(property),
+                      onToggleFavorite: () =>
+                          appState.toggleFavorite(property.id),
+                      onMapTap: () => onOpenMapForProperty(property),
+                    );
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
