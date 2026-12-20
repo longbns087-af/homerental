@@ -15,7 +15,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // 1. Home Screen
-    expect(find.text('Find Your Next Home'), findsOneWidget);
+    expect(find.text('Home and Room Rentals'), findsOneWidget);
     expect(find.text('Available Properties'), findsOneWidget);
 
     // 2. Map Screen
