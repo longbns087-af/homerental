@@ -42,7 +42,7 @@ class _TenantPropertyAppState extends State<TenantPropertyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'NestFinder Tenant',
+      title: 'Home and Room Rental',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       home: TenantMainShell(appState: _appState),
